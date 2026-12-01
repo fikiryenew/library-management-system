@@ -63,6 +63,17 @@ function manageLibrary(actions, data) {
                 }
                 results.push(searchResults);
                 break;
+
+          case "filterByGenre":
+                // Filter books by genre
+                let genreResults = [];
+                for(let i = 0; i < libraryData.books.length; i++) {
+                    if(libraryData.books[i].genre === currentData) {
+                        genreResults.push(libraryData.books[i]);
+                    }
+                }
+                results.push(genreResults);
+                break;
             default:
                 results.push("Invalid action!");
         }
