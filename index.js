@@ -1,23 +1,45 @@
-// Initial library data
-let libraryData = {}
-
+// Initialize library data
+const libraryData = {
+    books: [
+        {
+            id: 1,
+            title: "The Great Gatsby",
+            author: "F. Scott Fitzgerald",
+            year: 1925,
+            genre: "Fiction",
+            isRead: false,
+            rating: 0,
+            borrowed: false,
+            borrowedBy: "",
+            borrowDate: ""
+        }
+    ],
+    readers: [
+        {
+            name: "John Smith",
+            favoriteGenre: "Fiction",
+        }
+    ]
+};
 
 function manageLibrary(actions, data) {
     let results = [];
-
+    
     for (let i = 0; i < actions.length; i++) {
         const currentAction = actions[i];
         const currentData = data[i];
         
         switch (currentAction) {
             case 'printBooks':
-                // Write your code here
+                results.push(libraryData.books);
+                break;
             case 'printReaders':
-                // Write your code here
+                results.push(libraryData.readers);
+                break;
             default:
                 results.push("Invalid action!");
         }
     }
+    
     return results;
 }
-
